@@ -1,0 +1,68 @@
+﻿<Window x:Class="laba_5_041025.Task1Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task 1" 
+        Height="400" Width="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Стиль с несколькими триггерами для демонстрации приоритета -->
+        <Style x:Key="MultiTriggerButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="LightGray"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="10"/>
+
+            <Style.Triggers>
+                <!-- Триггер 1: При наведении мыши -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="LightBlue"/>
+                    <Setter Property="FontSize" Value="16"/>
+                </Trigger>
+
+                <!-- Триггер 2: При нажатии -->
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Red"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontSize" Value="18"/>
+                </Trigger>
+
+                <!-- Триггер 3: Когда кнопка отключена -->
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="DarkGray"/>
+                    <Setter Property="Foreground" Value="Gray"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Task 1" 
+                  FontSize="18" FontWeight="Bold" 
+                  HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical">
+            
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Тестовая кнопка 1" Style="{StaticResource MultiTriggerButtonStyle}"/>
+                <Button Content="Тестовая кнопка 2" Style="{StaticResource MultiTriggerButtonStyle}"/>
+            </StackPanel>
+
+            <CheckBox x:Name="chkDisableButtons" Content="Отключить кнопки" 
+                     Margin="0,20,0,0" HorizontalAlignment="Center"
+                     Checked="ChkDisableButtons_Changed" Unchecked="ChkDisableButtons_Changed"/>
+        </StackPanel>
+
+        <Button Grid.Row="2" Content="Закрыть" Width="100" Height="30" 
+               Click="CloseButton_Click" HorizontalAlignment="Center"/>
+    </Grid>
+</Window>
