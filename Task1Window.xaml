@@ -16,24 +16,37 @@
             <Setter Property="Margin" Value="10"/>
 
             <Style.Triggers>
-                <!-- Триггер 1: При наведении мыши -->
-                <Trigger Property="IsMouseOver" Value="True">
+                <!-- Триггер наведения действует только когда кнопка не нажата -->
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="IsPressed" Value="False"/>
+                    </MultiTrigger.Conditions>
                     <Setter Property="Background" Value="LightBlue"/>
                     <Setter Property="FontSize" Value="16"/>
-                </Trigger>
+                </MultiTrigger>
 
-                <!-- Триггер 2: При нажатии -->
+                <!-- Триггер нажатия -->
                 <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Background" Value="Red"/>
-                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Foreground" Value="Red"/>
+                    <Setter Property="Background" Value="Blue"/>
                     <Setter Property="FontSize" Value="18"/>
                 </Trigger>
 
-                <!-- Триггер 3: Когда кнопка отключена -->
+                <!-- Триггер отключенной кнопки -->
                 <Trigger Property="IsEnabled" Value="False">
                     <Setter Property="Background" Value="DarkGray"/>
                     <Setter Property="Foreground" Value="Gray"/>
                 </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- DataTrigger для управления состоянием кнопок -->
+        <Style x:Key="TestButtonStyle" TargetType="Button" BasedOn="{StaticResource MultiTriggerButtonStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=chkDisableButtons, Path=IsChecked}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
     </Window.Resources>
@@ -50,19 +63,17 @@
                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
         <StackPanel Grid.Row="1" Orientation="Vertical">
-            
-
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="Тестовая кнопка 1" Style="{StaticResource MultiTriggerButtonStyle}"/>
-                <Button Content="Тестовая кнопка 2" Style="{StaticResource MultiTriggerButtonStyle}"/>
+                <Button Content="Тестовая кнопка 1" Style="{StaticResource TestButtonStyle}"/>
+                <Button Content="Тестовая кнопка 2" Style="{StaticResource TestButtonStyle}"/>
             </StackPanel>
 
             <CheckBox x:Name="chkDisableButtons" Content="Отключить кнопки" 
-                     Margin="0,20,0,0" HorizontalAlignment="Center"
-                     Checked="ChkDisableButtons_Changed" Unchecked="ChkDisableButtons_Changed"/>
+                     Margin="0,20,0,0" HorizontalAlignment="Center"/>
         </StackPanel>
 
         <Button Grid.Row="2" Content="Закрыть" Width="100" Height="30" 
-               Click="CloseButton_Click" HorizontalAlignment="Center"/>
+               HorizontalAlignment="Center" Click="Button_Click_close">
+        </Button>
     </Grid>
 </Window>

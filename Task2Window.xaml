@@ -1,36 +1,37 @@
 ﻿<Window x:Class="laba_5_041025.Task2Window"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Task 2" 
-        Height="600" Width="800"
+        Title="Текстовый редактор" Height="500" Width="700"
         WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <!-- Градиентный фон для текстовых полей -->
         <LinearGradientBrush x:Key="TextAreaGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="LightCyan" Offset="0.0"/>
-            <GradientStop Color="White" Offset="0.5"/>
-            <GradientStop Color="LightBlue" Offset="1.0"/>
+            <GradientStop Color="#FFE6F3FF" Offset="0"/>
+            <GradientStop Color="#FFCCE7FF" Offset="0.5"/>
+            <GradientStop Color="#FFB3DAFF" Offset="1"/>
         </LinearGradientBrush>
 
         <!-- Стиль для кнопок -->
-        <Style TargetType="Button">
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Width" Value="100"/>
-            <Setter Property="Height" Value="30"/>
+        <Style x:Key="ButtonStyle" TargetType="Button">
             <Setter Property="Margin" Value="5"/>
-
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="#FF0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#005A9E"/>
             <Style.Triggers>
-                <!-- Триггер при наведении мыши -->
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="LightGreen"/>
-                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Background" Value="#005A9E"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                        </Setter.Value>
+                    </Setter>
                 </Trigger>
-
-                <!-- Триггер при нажатии -->
                 <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Background" Value="Green"/>
-                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Background" Value="#004578"/>
                     <Setter Property="RenderTransform">
                         <Setter.Value>
                             <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
@@ -39,65 +40,192 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+
+        <!-- Стиль для кнопки Закрыть с триггером доступности -->
+        <Style x:Key="CloseButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+            <Setter Property="IsEnabled" Value="False"/>
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Text, ElementName=LeftTextBox}" Value=""/>
+                        <Condition Binding="{Binding Text, ElementName=RightTextBox}" Value=""/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="IsEnabled" Value="True"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
-    <Grid Margin="15">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
-        <TextBlock Grid.Row="0" Text="Task 2" 
-                  FontSize="18" FontWeight="Bold" 
-                  HorizontalAlignment="Center" Margin="0,0,0,15"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
         <!-- Панель управления -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
-            <Button x:Name="btnClear" Content="Clear" Click="BtnClear_Click"/>
-            <Button x:Name="btnClose" Content="Close" Click="BtnClose_Click"/>
-
-            <ComboBox x:Name="cmbTextAppearance" Height="32" Margin="5,0,0,0"
-                     SelectionChanged="CmbTextAppearance_SelectionChanged">
-                <ComboBoxItem Content="Normal" Tag="Normal"/>
-                <ComboBoxItem Content="Header" Tag="Header"/>
-                <ComboBoxItem Content="Code" Tag="Code"/>
-                <ComboBoxItem Content="Highlighted" Tag="Highlighted"/>
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Внешний вид текста:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox x:Name="AppearanceComboBox" Width="200" SelectedIndex="0">
+                <ComboBoxItem Content="Обычный"/>
+                <ComboBoxItem Content="Жирный крупный"/>
+                <ComboBoxItem Content="Курсив цветной"/>
+                <ComboBoxItem Content="Моноширинный"/>
             </ComboBox>
         </StackPanel>
 
-        <!-- Текстовые поля -->
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+        <!-- Текстовые поля с динамическим изменением стилей -->
+        <TextBox x:Name="LeftTextBox" Grid.Row="1" Grid.Column="0" 
+                 TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                 Background="{StaticResource TextAreaGradient}">
+            <TextBox.Style>
+                <Style TargetType="TextBox">
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                    <Setter Property="FontStyle" Value="Normal"/>
+                    <Setter Property="FontFamily" Value="Segoe UI"/>
 
-            <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                <TextBlock Text="Text 1:" FontWeight="Bold" Margin="0,0,0,5"/>
-                <TextBox x:Name="txtBox1" Height="150" 
-                        TextWrapping="Wrap" AcceptsReturn="True" 
-                        VerticalScrollBarVisibility="Auto"
-                        Background="{StaticResource TextAreaGradient}"
-                        TextChanged="TextBox_TextChanged"/>
-            </StackPanel>
+                    <Style.Triggers>
+                        <!-- Обычный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="0">
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                            <Setter Property="FontWeight" Value="Normal"/>
+                            <Setter Property="FontStyle" Value="Normal"/>
+                            <Setter Property="FontFamily" Value="Segoe UI"/>
+                        </DataTrigger>
 
-            <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                <TextBlock Text="Text 2:" FontWeight="Bold" Margin="0,0,0,5"/>
-                <TextBox x:Name="txtBox2" Height="150" 
-                        TextWrapping="Wrap" AcceptsReturn="True" 
-                        VerticalScrollBarVisibility="Auto"
-                        Background="{StaticResource TextAreaGradient}"
-                        TextChanged="TextBox_TextChanged"/>
-            </StackPanel>
-        </Grid>
+                        <!-- Жирный крупный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="1">
+                            <Setter Property="FontSize" Value="16"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </DataTrigger>
 
-        <!-- Информационная панель -->
-        <StackPanel Grid.Row="3" Orientation="Vertical" Margin="0,15,0,0">
+                        <!-- Курсив цветной -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="2">
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="FontStyle" Value="Italic"/>
+                            <Setter Property="Foreground" Value="DarkBlue"/>
+                        </DataTrigger>
 
-            <Button Content="Close" Width="100" Height="30" 
-                   Click="ReturnButton_Click" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                        <!-- Моноширинный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="3">
+                            <Setter Property="FontFamily" Value="Courier New"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Foreground" Value="DarkGreen"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+
+        <TextBox x:Name="RightTextBox" Grid.Row="1" Grid.Column="2" 
+                 TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                 Background="{StaticResource TextAreaGradient}">
+            <TextBox.Style>
+                <Style TargetType="TextBox">
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                    <Setter Property="FontStyle" Value="Normal"/>
+                    <Setter Property="FontFamily" Value="Segoe UI"/>
+
+                    <Style.Triggers>
+                        <!-- Обычный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="0">
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                            <Setter Property="FontWeight" Value="Normal"/>
+                            <Setter Property="FontStyle" Value="Normal"/>
+                            <Setter Property="FontFamily" Value="Segoe UI"/>
+                        </DataTrigger>
+
+                        <!-- Жирный крупный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="1">
+                            <Setter Property="FontSize" Value="16"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </DataTrigger>
+
+                        <!-- Курсив цветной -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="2">
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="FontStyle" Value="Italic"/>
+                            <Setter Property="Foreground" Value="DarkRed"/>
+                        </DataTrigger>
+
+                        <!-- Моноширинный -->
+                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=AppearanceComboBox}" Value="3">
+                            <Setter Property="FontFamily" Value="Courier New"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Foreground" Value="DarkGreen"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <!-- Кнопка Открыть -->
+            <Button Content="Открыть" Style="{StaticResource ButtonStyle}"/>
+
+            <!-- Кнопка Очистить -->
+            <Button Content="Очистить" Style="{StaticResource ButtonStyle}">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="Button.Click">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <StringAnimationUsingKeyFrames Storyboard.TargetProperty="Text" 
+                                                               Storyboard.TargetName="LeftTextBox">
+                                    <DiscreteStringKeyFrame KeyTime="0:0:0" Value=""/>
+                                </StringAnimationUsingKeyFrames>
+                                <StringAnimationUsingKeyFrames Storyboard.TargetProperty="Text" 
+                                                               Storyboard.TargetName="RightTextBox">
+                                    <DiscreteStringKeyFrame KeyTime="0:0:0" Value=""/>
+                                </StringAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
+
+            <!-- Кнопка Закрыть -->
+            <Button Content="Закрыть" Style="{StaticResource CloseButtonStyle}">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="Button.Click">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Window.Visibility)"
+                                                               Storyboard.Target="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
+
+            <!-- Кнопка Назад -->
+            <Button Content="Назад" Style="{StaticResource ButtonStyle}">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="Button.Click">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Window.Visibility)"
+                                                               Storyboard.Target="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>
