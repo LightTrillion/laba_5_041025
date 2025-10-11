@@ -175,57 +175,18 @@
             <!-- Кнопка Открыть -->
             <Button Content="Открыть" Style="{StaticResource ButtonStyle}"/>
 
-            <!-- Кнопка Очистить -->
-            <Button Content="Очистить" Style="{StaticResource ButtonStyle}">
-                <Button.Triggers>
-                    <EventTrigger RoutedEvent="Button.Click">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <StringAnimationUsingKeyFrames Storyboard.TargetProperty="Text" 
-                                                               Storyboard.TargetName="LeftTextBox">
-                                    <DiscreteStringKeyFrame KeyTime="0:0:0" Value=""/>
-                                </StringAnimationUsingKeyFrames>
-                                <StringAnimationUsingKeyFrames Storyboard.TargetProperty="Text" 
-                                                               Storyboard.TargetName="RightTextBox">
-                                    <DiscreteStringKeyFrame KeyTime="0:0:0" Value=""/>
-                                </StringAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Button.Triggers>
+            <!-- Кнопка Очистить с триггерами -->
+            <Button Content="Очистить" Click="Button_Click_clear" Style="{StaticResource ButtonStyle}">
+                
             </Button>
 
             <!-- Кнопка Закрыть -->
-            <Button Content="Закрыть" Style="{StaticResource CloseButtonStyle}">
-                <Button.Triggers>
-                    <EventTrigger RoutedEvent="Button.Click">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Window.Visibility)"
-                                                               Storyboard.Target="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
-                                    <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
-                                </ObjectAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Button.Triggers>
+            <Button Content="Закрыть" Click="Button_Click_close" Style="{StaticResource CloseButtonStyle}">
+
             </Button>
 
-            <!-- Кнопка Назад -->
-            <Button Content="Назад" Style="{StaticResource ButtonStyle}">
-                <Button.Triggers>
-                    <EventTrigger RoutedEvent="Button.Click">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Window.Visibility)"
-                                                               Storyboard.Target="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
-                                    <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
-                                </ObjectAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Button.Triggers>
-            </Button>
+            <!-- Кнопка Назад с обработчиком -->
+            <Button Content="Назад" Style="{StaticResource ButtonStyle}" Click="Button_Click_back"/>
         </StackPanel>
     </Grid>
 </Window>

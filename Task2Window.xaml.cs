@@ -16,5 +16,16 @@ namespace laba_5_041025
             mmainWindow.Show();
             this.Close();
         }
+
+        private void Button_Click_clear(object sender, RoutedEventArgs e)
+        {
+            LeftTextBox.Text = "";
+            RightTextBox.Text = "";
+        }
+
+        private void Button_Click_close(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
     }
 }
