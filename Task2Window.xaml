@@ -58,7 +58,7 @@
             <Button x:Name="btnClear" Content="Clear" Click="BtnClear_Click"/>
             <Button x:Name="btnClose" Content="Close" Click="BtnClose_Click"/>
 
-            <ComboBox x:Name="cmbTextAppearance" Width="150" Margin="20,0,0,0"
+            <ComboBox x:Name="cmbTextAppearance" Height="32" Margin="5,0,0,0"
                      SelectionChanged="CmbTextAppearance_SelectionChanged">
                 <ComboBoxItem Content="Normal" Tag="Normal"/>
                 <ComboBoxItem Content="Header" Tag="Header"/>
